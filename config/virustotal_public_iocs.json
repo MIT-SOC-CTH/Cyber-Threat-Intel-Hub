@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "enabled": true,
+  "enabled": false,
   "approved_public_iocs": [
     {
       "indicator_type": "domain",
