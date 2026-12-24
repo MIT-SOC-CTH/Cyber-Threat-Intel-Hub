@@ -21,6 +21,11 @@ registry entries remain unchanged.
 
 ## Isolated CI and runtime
 
+For a newly created fork, first enable Actions in the repository's Actions
+tab, and enable the specific **Agentic AI IOC review** workflow if it is
+disabled. Use a pull request event to validate development changes;
+do not manually dispatch the inherited live workflow to test CI.
+
 Pull requests run deterministic unit tests, upstream public-source
 preparation and offline mock integration. They do not send indicators
 to VirusTotal or download the live public reputation feeds. No automatic
