@@ -16,8 +16,33 @@ pre-separation CTH catalog, allowing the same five rows to be preserved
 in the separate reference file without introducing new manual inputs.
 The public generated catalog now contains 500 exact IOC records and 184
 review-only User-Agent records. One unsafe CSV value remains in the
-public upstream review snapshot. The fork's four existing operator
-registry entries remain unchanged.
+public upstream review snapshot. During the baseline synchronization,
+the fork's four existing operator registry entries were preserved.
+
+## Parent campaign data
+
+The public parent `mitespsoc/Cyber-Threat-Intel-Hub` is the reference
+for campaign folder layout and human-curated data. The initial reviewed
+data sync is pinned to parent commit
+[`24abee19f199da43756c02c4bed8d55f1e707fcf`](https://github.com/mitespsoc/Cyber-Threat-Intel-Hub/commit/24abee19f199da43756c02c4bed8d55f1e707fcf).
+Its root `Readme.md` and campaign readmes are retained; keep this
+development guide and the [User-Agent guide](user-agent-fingerprints.md)
+separate from the parent readme.
+
+- Agentic AI operator registry: 183 parent records, including all four
+  previous fork rows with their exact metadata.
+- NemesIIS: 71 parent IPv4 records in `data/NemesIIS/nemesiis_iocs.csv`.
+  The collection's inherited README describes broader historical schema
+  possibilities; the synchronized CSV itself has the five columns
+  `indicator,indicator_type,framework,source,published_date`.
+- The five manual reference rows and combined 684-row public review
+  catalog stay unchanged. The NemesIIS and operator registries are
+  separate curated datasets, not inputs to automatic enrichment,
+  automatic blocking, or the Agentic AI STIX/TAXII export.
+
+For future parent updates, compare the source commit, preserve
+existing operator records, and review a targeted data-only PR before
+merging. Do not blindly overwrite the fork with the parent branch.
 
 ## Isolated CI and runtime
 

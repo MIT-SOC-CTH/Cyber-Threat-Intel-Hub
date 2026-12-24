@@ -159,3 +159,7 @@ A separately gated [scheduled VirusTotal adapter](virustotal-scheduled.md)
 can cross-reference explicitly cleared public IPs, SHA-256/MD5 hashes,
 domains and URLs. It is disabled by default, and the prepared catalog,
 keyless TI report and approved registry are independent of its execution.
+
+## Development fork campaign layout
+
+The parent README and campaign folders are preserved in the development fork. See [development environment](development-environment.md) for the approved-data sync, current isolation boundaries, and [User-Agent fingerprint export](user-agent-fingerprints.md). NemesIIS is a separate manually maintained collection and is not included in the automated Agentic AI workflow.
