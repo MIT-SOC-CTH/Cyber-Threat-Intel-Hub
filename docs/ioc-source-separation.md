@@ -6,6 +6,7 @@
 | Public IOC and fingerprint catalog | `data/agentic-ai/agentic_ai_iocs.csv` | Generated; do not edit | Exact types only: keyless cross-reference, eligible personal VirusTotal checks, review-only STIX export; User-Agent: watchlist hunting only |
 | Manual source | `data/manual-iocs/manual_iocs.csv` | Operator | None |
 | Operator registry | `data/agentic-ai/approved_iocs.csv` | Operator | None |
+| NemesIIS collection | `data/NemesIIS/nemesiis_iocs.csv` | Operator / reviewed parent sync | None |
 
 ## Add a manual indicator
 
@@ -49,6 +50,6 @@ python -m unittest discover -s tests -p 'test_*.py'
 
 The public snapshot integrity check remains fail-closed. The publication
 script only stages its four designated generated files. CI checks protection
-of the manual source and operator registry, and synthetic regression tests
+of the manual source, operator registry and NemesIIS collection, and synthetic regression tests
 verify that private-only entries are not queried or exported. There is no
 new provider, credential, quota or live request in this change.
