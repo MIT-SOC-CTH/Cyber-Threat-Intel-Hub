@@ -14,6 +14,16 @@ Cyber Threat Intel Hub collects and normalizes Agentic AI threat intelligence fo
 
 The IP list and IOC catalog are **unverified and for analyst review only**. Keep them out of automatic blocking rules. Use [catalog status](data/agentic-ai/catalog_status.json) to check the record counts and snapshot identifiers for the files on `main`.
 
+## What each IOC file contains
+
+The [`data/agentic-ai`](data/agentic-ai) folder holds indicators and related context for attacks involving agentic AI.
+
+| File | How it is used |
+| --- | --- |
+| [`pending_review.csv`](data/agentic-ai/pending_review.csv) | The full review snapshot imported from the [ThreatDefence indicators CSV](https://github.com/ThreatDefence/agentic-attack-detections/blob/main/iocs/indicators.csv). It includes behavioral fingerprints and other context alongside IP addresses, domains, URLs, and hashes. |
+| [`agentic_ai_iocs.csv`](data/agentic-ai/agentic_ai_iocs.csv) | The refresh selects eligible exact-match indicators from `pending_review.csv`, checks their format, and carries forward their source details and `source_confidence` rating. That rating comes from the upstream feed. The generated rows remain pending analyst review, with `framework_confidence` and `malicious_confidence` left blank. |
+| [`approved_iocs.csv`](data/agentic-ai/approved_iocs.csv) | The SOC team's manual registry for IOCs collected from various sources and approved by an analyst. The automated refresh does not add entries here. |
+
 ## Download the IP list
 
 1. Sign in to GitHub and open [Agentic AI IOC review in Actions](https://github.com/mitespsoc/Cyber-Threat-Intel-Hub/actions/workflows/update-agentic-iocs.yml).
