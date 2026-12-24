@@ -6,12 +6,24 @@ from pathlib import Path
 
 from scripts.agentic_ai.sync_iocs import ROOT, FIELDS
 from scripts.agentic_ai.publish_candidate_catalog import generate
+from scripts.agentic_ai.test_migration_integration import optional_digest
 
 APPROVED = ROOT / "data/agentic-ai/approved_iocs.csv"
 NEMES = ROOT / "data/NemesIIS/nemesiis_iocs.csv"
 
 
 class CuratedCollectionIsolationTests(unittest.TestCase):
+    def test_optional_manual_source_absent_or_present(self):
+        with tempfile.TemporaryDirectory() as d:
+            manual = Path(d) / "manual.csv"
+            self.assertIsNone(optional_digest(manual))
+            manual.write_text("fixture")
+            before = optional_digest(manual)
+            self.assertIsNotNone(before)
+            self.assertEqual(optional_digest(manual), before)
+            manual.unlink()
+            self.assertIsNone(optional_digest(manual))
+
     def test_curated_collection_schema_and_immutability(self):
         before = {p: p.read_bytes() for p in (APPROVED, NEMES)}
         for p in before:
