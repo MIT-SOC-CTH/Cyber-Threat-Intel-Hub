@@ -35,8 +35,10 @@ separate from the parent readme.
   The collection's inherited README describes broader historical schema
   possibilities; the synchronized CSV itself has the five columns
   `indicator,indicator_type,framework,source,published_date`.
-- The five manual reference rows and combined 684-row public review
-  catalog stay unchanged. The NemesIIS and operator registries are
+- The combined 684-row public review catalog stays unchanged. After the
+  data synchronization, the optional manual source directory was removed
+  from the fork. The CI checks preserve its absence; the approved registry
+  is the curated Agentic AI store. The NemesIIS and operator registries are
   separate curated datasets, not inputs to automatic enrichment,
   automatic blocking, or the Agentic AI STIX/TAXII export.
 
@@ -66,8 +68,8 @@ quota-ledger continuity, and establishes data-sharing scope. All
 publication commands explicitly target the current workflow repository.
 
 The fork is public. Do not add customer/confidential information or
-credentials. Existing manual entries are not part of the public-source
-enrichment or automatically exported feeds.
+credentials. If an optional manual source is created in future, it must stay outside
+public-source enrichment and automatically exported feeds.
 
 OCI hosting is a separate pending milestone. The copied historical
 deployment branch is not an approved deployment configuration.

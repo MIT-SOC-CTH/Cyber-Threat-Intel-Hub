@@ -4,13 +4,16 @@
 | --- | --- | --- | --- |
 | Public upstream review snapshot | `data/agentic-ai/pending_review.csv` | Scheduled public ingestion | Derives the candidate catalog |
 | Public IOC and fingerprint catalog | `data/agentic-ai/agentic_ai_iocs.csv` | Generated; do not edit | Exact types only: keyless cross-reference, eligible personal VirusTotal checks, review-only STIX export; User-Agent: watchlist hunting only |
-| Manual source | `data/manual-iocs/manual_iocs.csv` | Operator | None |
+| Optional manual source (currently absent) | `data/manual-iocs/manual_iocs.csv` | Operator | None |
 | Operator registry | `data/agentic-ai/approved_iocs.csv` | Operator | None |
 | NemesIIS collection | `data/NemesIIS/nemesiis_iocs.csv` | Operator / reviewed parent sync | None |
 
 ## Add a manual indicator
 
-Append a record to the manual source using the existing column structure.
+The optional standalone manual source has been removed from this fork.
+Use the independently maintained approved registry for curated records.
+Do not recreate the optional source implicitly. If explicitly reintroduced,
+append a record using the original review column structure.
 Preserve the original provider, dates and provenance where available; do
 not invent missing fields. Do not add it to the generated public catalog or
 pending review file. Do not change the sealed public manifest to accept a
@@ -23,7 +26,7 @@ operator registry byte-for-byte unchanged. The operator registry is maintained s
 its existing entries are preserved byte-for-byte and membership is not
 interpreted as approval for external disclosure or enforcement.
 
-The manual file is separately maintained reference data: it is not an input to the
+If present, the manual file is separately maintained reference data: it is not an input to the
 scheduled public enrichment, public STIX candidate, or TAXII collections.
 It is not copied into their published artifacts. No manual-source merge,
 promotion, external query, sharing or blocking is implicit. If a value is
