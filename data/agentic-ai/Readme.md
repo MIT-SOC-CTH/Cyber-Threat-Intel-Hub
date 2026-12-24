@@ -6,7 +6,6 @@ This collection covers indicators and behavioral context for attacks involving a
 
 | I need… | Open… |
 | --- | --- |
-| The IP-only CSV | [Download or generate `review_ips.csv`](#download-the-ip-list) |
 | The full IOC candidate catalog | [Open `agentic_ai_iocs.csv`](agentic_ai_iocs.csv) |
 | The analyst-approved registry | [Open `approved_iocs.csv`](approved_iocs.csv) |
 | The original review snapshot, including behavioral context | [Open `pending_review.csv`](pending_review.csv) |
