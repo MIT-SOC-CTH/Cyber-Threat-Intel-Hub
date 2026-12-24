@@ -4,49 +4,13 @@ Cyber Threat Intel Hub is a central repository for indicators of compromise (IOC
 
 ## IOC collections
 
-- [Agentic AI attacks](#agentic-ai-attacks) — the first collection, covering IP addresses, domains, URLs, file hashes, and behavioral context.
+- [Agentic AI attacks](data/agentic-ai) — IP addresses, domains, URLs, file hashes, and behavioral context. [IP list](data/agentic-ai/README.md#download-the-ip-list) · [IOC catalog](data/agentic-ai/agentic_ai_iocs.csv) · [STIX 2.1 setup](data/agentic-ai/README.md#export-stix-21)
 
 As new campaigns and trends are added, this section will link to their data, sources, and usage instructions.
 
-## Agentic AI attacks
-
-| I need… | Open… |
-| --- | --- |
-| The IP-only CSV | [Download or generate `review_ips.csv`](#download-the-ip-list) |
-| The full IOC candidate catalog | [Open `agentic_ai_iocs.csv`](data/agentic-ai/agentic_ai_iocs.csv) |
-| The analyst-approved registry | [Open `approved_iocs.csv`](data/agentic-ai/approved_iocs.csv) |
-| The original review snapshot, including behavioral context | [Open `pending_review.csv`](data/agentic-ai/pending_review.csv) |
-| STIX 2.1 export or TAXII setup | [Export STIX 2.1](#export-stix-21) · [Configure the TAXII 2.1 lab](docs/taxii-lab.md) |
-
-The IP list and IOC catalog are **unverified and for analyst review only**. Keep them out of automatic blocking rules. Use [catalog status](data/agentic-ai/catalog_status.json) to check the record counts and snapshot identifiers for the files on `main`.
-
-### What each IOC file contains
-
-The [`data/agentic-ai`](data/agentic-ai) folder holds indicators and related context for attacks involving agentic AI.
-
-| File | How it is used |
-| --- | --- |
-| [`pending_review.csv`](data/agentic-ai/pending_review.csv) | The full review snapshot imported from the [ThreatDefence indicators CSV](https://github.com/ThreatDefence/agentic-attack-detections/blob/main/iocs/indicators.csv). It includes behavioral fingerprints and other context alongside IP addresses, domains, URLs, and hashes. |
-| [`agentic_ai_iocs.csv`](data/agentic-ai/agentic_ai_iocs.csv) | The refresh selects eligible exact-match indicators from `pending_review.csv`, checks their format, and carries forward their source details and `source_confidence` rating. That rating comes from the upstream feed. The generated rows remain pending analyst review, with `framework_confidence` and `malicious_confidence` left blank. |
-| [`approved_iocs.csv`](data/agentic-ai/approved_iocs.csv) | The SOC team's manual registry for IOCs collected from various sources and approved by an analyst. The automated refresh does not add entries here. |
-
-### Download the IP list
-
-1. Sign in to GitHub and open [Agentic AI IOC review in Actions](https://github.com/mitespsoc/Cyber-Threat-Intel-Hub/actions/workflows/update-agentic-iocs.yml).
-2. Open a recent successful run on `main`. Under **Artifacts**, download `platform-neutral-review-ioc-feed`.
-3. Extract the ZIP and open `review_ips.csv` for the public IPv4 and IPv6 subset. The same ZIP contains `review_iocs.csv` and `review_iocs.jsonl` for all exported IOC types, plus `feed_manifest.json` with counts and checksums.
-
-Artifacts expire after seven days. To generate the files from the snapshot on `main`, download and extract the repository using **Code → Download ZIP**, or clone it. With Python 3.12 installed, open a terminal in the extracted repository folder and run:
-
-```sh
-python -m scripts.agentic_ai.export_ioc_feed --input data/agentic-ai/pending_review.csv --output review-feed
-```
-
-The IP list will be at `review-feed/review_ips.csv`. Pick a new output folder name each time you rerun the command.
-
 ### Export STIX 2.1
 
-From the same repository folder, run:
+From repository folder, run:
 
 ```sh
 python -m scripts.agentic_ai.export_stix --catalog-dir data/agentic-ai --output stix-export
